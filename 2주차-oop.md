@@ -1,5 +1,6 @@
 ㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇㅇ
-'''C++
+
+```C++
 class Car {
         private string owner;
         private int speed;
@@ -24,4 +25,4 @@ class Car {
 	   per.Drive();
         }
     }
-'''
+```
