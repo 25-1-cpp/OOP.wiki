@@ -17,7 +17,7 @@
 템플릿 | 없음 | template 지원
 예외 처리 | setjmp 및 longjmp 사용 | try-catch 블록 사용
 
-```
+```c++
 #include <iostream>
 
 using namespace std;
@@ -37,6 +37,7 @@ int main()
     return 0;
 }
 ```
+
 
 p는 arr[0]의 주소를 가리키며, *p를 통해 첫 번째 요소의 값을 참조할 수 있습니다. C에서는 printf를 사용해야 하지만, C++에서는 cout을 사용하여 출력을 수행합니다.
 
