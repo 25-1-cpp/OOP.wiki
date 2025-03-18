@@ -102,4 +102,64 @@ int main() {
 함수 carr[i]->Taste();가 호출되면 위에서 저장한 객체의 실제 타입에 따라서 적절한 메서드가 실행된다.  
 
 ## 7. 메시지  
+객체는 다른 객체와 상호 작용(통신, 소통)한다고 한다. 여기서 객체들이 상호 작용하기 위해 사용하는 것이 바로 메세지라고 이해했다.  
+예를 들어,  
+* 사람(객체)가 자동차(객체)에게 "속도를 올려" 라는 메시지를 보낸다.  
+* 그러면 메서드(속도를 올리는)를 호출하여 실제로 자동차(객체)의 속도가 증가하게 된다.  
+예시  
+```c++
+#include <iostream>
+using namespace std;
 
+// 자동차 클래스
+class Car {
+private:
+    string owner;
+    int speed;
+public:
+    Car() : owner("Unknown"), speed(0) {} // 기본 생성자
+
+    void SpeedUp() {
+        speed += 10;
+        cout << "자동차 속도 증가 현재 속도: " << speed << " km/h" << endl;
+    }
+
+    void SpeedDown() {
+        speed -= 10;
+        if (speed < 0) speed = 0;
+        cout << "자동차 속도 감소 현재 속도: " << speed << " km/h" << endl;
+    }
+};
+
+// 사람 클래스
+class Person {
+private:
+    Car myCar; // 멤버 변수로 Car 객체 포함 (연관 관계)
+public:
+    void EnjoyLife() {
+        Car c; // 지역 변수로 Car 객체 생성 (독립적인 객체)
+        c.SpeedUp();  // 자동차 속도 증가
+        c.SpeedDown(); // 자동차 속도 감소
+    }
+
+    void Drive() {
+        myCar.SpeedUp(); // 멤버 변수 `myCar`의 속도를 증가
+    }
+};
+
+int main() {
+    Person per; 
+    per.EnjoyLife(); // 새로운 자동차 객체를 만들어 속도를 조작
+    per.Drive();     // 멤버 자동차 객체를 조작
+    return 0;
+}
+```
+### 7-2 메시지 보내기 전  
+* 객체(Peerson)가 객체(Car)에게 속도를 올리라는 메시지를 보낸다.  
+* 함수 per.EnjoyLife(); 가 실행되면서 속도를 올리라는 메시지이기 때문에 c.SpeedUp이 실행된다.
+  
+### 7-3 메시지 보내기 후
+* 메시지를 받은 Car 클래스에서 메서드(SpeedUP)가 실행된다.  
+* 마지막으로 per.Drive();가 실행되면서 my.Car.SpeedUp();을 호출하여 객체(myCar)의 속도를 빠르게 한다.
+  
+## 8. 인터페이스
