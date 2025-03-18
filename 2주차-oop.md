@@ -164,29 +164,5 @@ int main() { // main 함수 내부에서 실행해야 함
 ```
 멤버 함수 'bark'는 두 객체가 공유하므로, 각 객체에서 호출할 때 동일한 기능을 수행합니다.
 
-```C++
-class Car {
-        private string owner;
-        private int speed;
-        public void SpeedUp() { speed += 10; }
-        public void SpeedDown() { speed += 10; }
-    }
-    class Person {
-        Car myCar = new Car();
-        public void EnjoyLife() {
-            Car c = new Car();
-            c.SpeedUp();
-            c.SpeedDown();
-        }
-        public void Drive() {
-            myCar.SpeedUp();
-        }
-    }
-    class Program {
-        static void Main(string[] args) {
-            Person per = new Person();
-            per.EnjoyLife();
-	   per.Drive();
-        }
-    }
-```
+## 3. 추상화
+## 4. 상속
